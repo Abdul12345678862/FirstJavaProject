@@ -2,16 +2,20 @@ public class Main {
 
     public static void main(String[] args) {
 
-        BankAccount account1 =
-                new BankAccount("Haseeb", 5000);
-        BankAccount account2 =
-                new BankAccount("Ali", 6000);
+        SavingsAccount savings =
+                new SavingsAccount("Haseeb", 5000, 5);
 
-        account1.deposit(2000);
-        account1.checkBalance();
+        CurrentAccount current =
+                new CurrentAccount("Ali", 10000, 2000);
 
-        account2.deposit(3000);
-        account2.checkBalance();
+        System.out.println("Savings Account:");
 
+        savings.checkBalance();
+        savings.calculateInterest();
+
+        System.out.println("\nCurrent Account:");
+
+        current.checkBalance();
+        current.showOverdraftLimit();
     }
 }

@@ -1,21 +1,43 @@
 public class BankAccount {
 
-    String accountHolder;
-    double balance;
+    private String accountHolder;
+    private double balance;
 
-    // Constructor
     BankAccount(String accountHolder, double balance) {
         this.accountHolder = accountHolder;
         this.balance = balance;
     }
 
-    void deposit(double amount) {
-        balance = balance + amount;
-        System.out.println("Amount deposited: " + amount);
+    public void deposit(double amount) {
+
+        if (amount > 0) {
+            balance += amount;
+            System.out.println("Amount deposited: " + amount);
+        } else {
+            System.out.println("Invalid deposit amount!");
+        }
     }
 
-    void checkBalance() {
-        System.out.println("Account Name: "+accountHolder);
+    public void withdraw(double amount) {
+
+        if (amount > 0 && amount <= balance) {
+            balance -= amount;
+            System.out.println("Amount withdrawn: " + amount);
+        } else {
+            System.out.println("Invalid withdrawal!");
+        }
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public String getAccountHolder() {
+        return accountHolder;
+    }
+
+    public void checkBalance() {
+        System.out.println("Account Holder: " + accountHolder);
         System.out.println("Current Balance: " + balance);
     }
 }
