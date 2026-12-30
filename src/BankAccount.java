@@ -1,9 +1,14 @@
+// PARENT CLASS
 public class BankAccount {
 
+    // ENCAPSULATION:
+    // Variables private hain, isliye doosri classes
+    // inko directly access ya modify nahi kar sakti.
     private String accountHolder;
     private double balance;
 
-    BankAccount(String accountHolder, double balance) {
+    public BankAccount(String accountHolder, double balance) {
+
         this.accountHolder = accountHolder;
         this.balance = balance;
     }
@@ -18,22 +23,31 @@ public class BankAccount {
         }
     }
 
+    // Parent class ka withdrawal method
     public void withdraw(double amount) {
 
         if (amount > 0 && amount <= balance) {
             balance -= amount;
-            System.out.println("Amount withdrawn: " + amount);
+            System.out.println("Withdrawal successful: " + amount);
         } else {
-            System.out.println("Invalid withdrawal!");
+            System.out.println("Insufficient balance!");
         }
     }
 
+    // ENCAPSULATION:
+    // Getter provides controlled access to private balance.
     public double getBalance() {
         return balance;
     }
 
     public String getAccountHolder() {
         return accountHolder;
+    }
+
+    // ENCAPSULATION:
+    // Child classes balance ko controlled way mein update kar sakti hain.
+    protected void updateBalance(double amount) {
+        balance += amount;
     }
 
     public void checkBalance() {
