@@ -1,6 +1,3 @@
-// INHERITANCE:
-// SavingsAccount parent BankAccount ki properties
-// aur accessible methods inherit kar raha hai.
 public class SavingsAccount extends BankAccount {
 
     private double interestRate;
@@ -9,9 +6,7 @@ public class SavingsAccount extends BankAccount {
                           double balance,
                           double interestRate) {
 
-        // Parent constructor call
         super(accountHolder, balance);
-
         this.interestRate = interestRate;
     }
 
@@ -23,8 +18,9 @@ public class SavingsAccount extends BankAccount {
     }
 
     // METHOD OVERRIDING:
-    // Parent ke withdraw() method ko override kar rahe hain.
-    // Savings Account mein overdraft allowed nahi hai.
+    // Child class parent ke withdraw() method ko
+    // apne withdrawal rules ke mutabiq implement kar rahi hai.
+
     @Override
     public void withdraw(double amount) {
 
@@ -32,10 +28,12 @@ public class SavingsAccount extends BankAccount {
 
             System.out.println("Savings Account Withdrawal");
 
-            super.withdraw(amount);
+            // Parent ke protected method se balance update.
+            updateBalance(-amount);
+
+            System.out.println("Withdrawal successful: " + amount);
 
         } else {
-
             System.out.println("Insufficient balance in Savings Account!");
         }
     }

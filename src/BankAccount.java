@@ -1,5 +1,7 @@
-// PARENT CLASS
-public class BankAccount {
+// ABSTRACT CLASS:
+// Is class ka direct object create nahi ho sakta.
+// Isay inherit karke specific account types banaye jayenge.
+public abstract class BankAccount {
 
     // ENCAPSULATION:
     // Variables private hain, isliye doosri classes
@@ -23,16 +25,10 @@ public class BankAccount {
         }
     }
 
-    // Parent class ka withdrawal method
-    public void withdraw(double amount) {
-
-        if (amount > 0 && amount <= balance) {
-            balance -= amount;
-            System.out.println("Withdrawal successful: " + amount);
-        } else {
-            System.out.println("Insufficient balance!");
-        }
-    }
+    // ABSTRACT METHOD:
+// Parent class withdrawal ka sirf rule define karti hai.
+// Actual withdrawal implementation child classes provide karengi.
+    public abstract void withdraw(double amount);
 
     // ENCAPSULATION:
     // Getter provides controlled access to private balance.
