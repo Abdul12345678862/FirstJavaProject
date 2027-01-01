@@ -1,8 +1,8 @@
-// ABSTRACT CLASS:
-// Is class ka direct object create nahi ho sakta.
-// Isay inherit karke specific account types banaye jayenge.
-public abstract class BankAccount {
+// ABSTRACT CLASS + INTERFACE:
+// BankAccount common account functionality provide karti hai
+// aur Transaction interface ka contract implement karti hai.
 
+public abstract class BankAccount implements Transaction {
     // ENCAPSULATION:
     // Variables private hain, isliye doosri classes
     // inko directly access ya modify nahi kar sakti.
